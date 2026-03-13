@@ -1,37 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q4 Drill 1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q4 Drill 1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background-color:#e8dccb;
+    font-family:'Poppins', sans-serif;
+}
+
+.box{
+    width:360px;
+    background:#f5efe6;
+    padding:25px;
+    margin:auto;
+    margin-top:100px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.15);
+    border:2px solid #d6c3a5;
+}
+
+h1{
+    color:#6b4f3a;
+    font-weight:600;
+}
+
+button{
+    background-color:#bfa17a !important;
+    border:none !important;
+}
+
+button:hover{
+    background-color:#a88763 !important;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:500;
+}
+
+.error{
+    color:red;
+}
+
+footer{
+    text-align:center;
+    margin-top:40px;
+    color:#6b4f3a;
+}
+
+</style>
 </head>
+
 <body>
-    
-    <h1>Javascript Conditional Statement</h1>
 
-    <input type="text" class="form-control" id="Age" placeholder="type here...">
-    <button class="btn btn-info" onclick="checkAge()">Check</button>
+<div class="box">
 
-    <script>
+<h1>Electricity Classifier</h1>
 
-        function checkAge(){
-        var Age = document.getElementById("Age").value;
+<p>Enter electricity usage (kWh)</p>
 
-        if (isNaN(Age) || Age < 0){
-            alert("Please input a valid number.");
-        }
-        else if (Age < 18){
-            alert("You are underage.");
-        }
+<input type="text" class="form-control" id="electricity" placeholder="kWh">
 
-        else if(Age > 18){
-            alert("You are of legal age.");
-        }
-        else{
-            alert ("Age could not be determined.");
-        }
-    }
-    </script>
-    
+<br>
+
+<button class="btn btn-primary" onclick="checkElectricity()">Check</button>
+
+<h4 id="result"></h4>
+
+</div>
+
+<footer>
+<p>Lao, Rodolfo III | 9-Ruby</p>
+</footer>
+
+<script>
+
+function checkElectricity(){
+
+var electricity = document.getElementById("electricity").value;
+var result = document.getElementById("result");
+
+if (isNaN(electricity) || electricity < 0 || electricity == ""){
+    result.innerHTML = "Invalid input. Please enter a valid number.";
+    result.className = "error";
+}
+
+else if (electricity <= 100){
+    result.innerHTML = "You are a Lifeline Consumer.";
+    result.className = "";
+}
+
+else if (electricity <= 200){
+    result.innerHTML = "You are a Low Consumption Consumer.";
+    result.className = "";
+}
+
+else if (electricity <= 300){
+    result.innerHTML = "You are an Average Consumption Consumer.";
+    result.className = "";
+}
+
+else if (electricity <= 500){
+    result.innerHTML = "You are a High Consumption Consumer.";
+    result.className = "";
+}
+
+else{
+    result.innerHTML = "You are a Very High Consumption Consumer.";
+    result.className = "";
+}
+
+}
+
+</script>
+
 </body>
 </html>
